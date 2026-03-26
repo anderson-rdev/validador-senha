@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            /* horizontal */
+            align-items: center;
+            /* vertical */
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2>Login</h2>
+
+        <input id="nome" type="text" placeholder="Usuário">
+        <input id="senha" type="password" placeholder="Senha">
+
+        <button onclick="login()">Entrar</button>
+        <div id="mensagem"></div>
+    </div>
+
+    <script>
+        function login() {
+            const nome = document.getElementById("nome").value;
+            const senha = document.getElementById("senha").value;
+            const msg = document.getElementById("mensagem");
+
+            if (nome === "admin" && senha === "1234") {
+                msg.innerText = "Login bem-sucedido!";
+                msg.style.color = "green";
+            } else if (nome !== "admin") {
+                msg.innerText = "Usuário incorreto!";
+                msg.style.color = "red";
+            } else {
+                msg.innerText = "Senha incorreta!";
+                msg.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
